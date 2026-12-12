@@ -1,0 +1,49 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ product.name }} — Ponto Laranja{% endblock %}
+{% block description %}{{ product.tagline }}{% endblock %}
+
+{% block content %}
+<article class="detail">
+  <div class="detail-visual" style="--accent: {{ product.accent }}">
+    {% include "catalog/includes/racket.html" %}
+  </div>
+  <div class="detail-copy">
+    <p class="kicker"><a href="{% url 'catalog' %}?estilo={{ product.style }}">{{ style_label }}</a> · {{ product.level }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="lede">{{ product.tagline }}</p>
+    <p class="price">{{ product.price }}</p>
+    <p>{{ product.description }}</p>
+
+    <dl class="specs">
+      <div><dt>Peso</dt><dd>{{ product.weight }}</dd></div>
+      <div><dt>Lâmina</dt><dd>{{ product.plies }}</dd></div>
+      <div><dt>Empunhadura</dt><dd>{{ product.handle }}</dd></div>
+      <div><dt>Borracha</dt><dd>{{ product.rubber }}</dd></div>
+    </dl>
+
+    <div class="stats" aria-label="Notas de jogo">
+      <div class="stat">
+        <span>Velocidade</span>
+        <span class="bar"><span style="width: {{ product.speed }}0%"></span></span>
+        <strong>{{ product.speed }}</strong>
+      </div>
+      <div class="stat">
+        <span>Efeito</span>
+        <span class="bar"><span style="width: {{ product.spin }}0%"></span></span>
+        <strong>{{ product.spin }}</strong>
+      </div>
+      <div class="stat">
+        <span>Controle</span>
+        <span class="bar"><span style="width: {{ product.control }}0%"></span></span>
+        <strong>{{ product.control }}</strong>
+      </div>
+    </div>
+
+    <form method="post" action="{% url 'cart_add' product.slug %}">
+      {% csrf_token %}
+      <button class="button" type="submit">Adicionar ao carrinho</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

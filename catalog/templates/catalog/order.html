@@ -1,0 +1,27 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Pedido — Ponto Laranja{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Pedido</p>
+  {% if invalid %}
+    <h1>Esse link não é um pedido válido.</h1>
+    <p class="lede">O resumo viaja assinado na URL. Sem o token certo, não há o que mostrar — e também não há nada guardado no servidor.</p>
+    <a class="button" href="{% url 'catalog' %}">Voltar às raquetes</a>
+  {% else %}
+    <h1>Pedido registrado só nesta tela.</h1>
+    <p class="lede">O carrinho foi esvaziado. Recarregar esta página mostra o mesmo resumo, porque ele está no link, não num banco.</p>
+    <ul class="order-list">
+      {% for line in lines %}
+        <li>
+          <span>{{ line.qty }}× {{ line.product.name }}</span>
+          <strong>{{ line.line_total }}</strong>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="price">{{ total }}</p>
+    <a class="button" href="{% url 'catalog' %}">Continuar olhando</a>
+  {% endif %}
+</section>
+{% endblock %}

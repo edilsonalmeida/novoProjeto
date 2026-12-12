@@ -1,0 +1,12 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Página não encontrada — Ponto Laranja{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">404</p>
+  <h1>Essa bola saiu da mesa.</h1>
+  <p class="lede">A página não existe. O catálogo continua em /raquetes/.</p>
+  <a class="button" href="{% url 'home' %}">Voltar ao início</a>
+</section>
+{% endblock %}

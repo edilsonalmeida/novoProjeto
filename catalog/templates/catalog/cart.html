@@ -1,0 +1,52 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Carrinho — Ponto Laranja{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Carrinho</p>
+  <h1>Suas raquetes</h1>
+</section>
+
+{% if lines %}
+<div class="cart-layout">
+  <form class="cart-list" method="post" action="{% url 'cart_update' %}">
+    {% csrf_token %}
+    {% for line in lines %}
+      <article class="cart-line">
+        <a class="mini-visual" href="{% url 'product' line.product.slug %}" style="--accent: {{ line.product.accent }}">
+          {% include "catalog/includes/racket.html" with product=line.product %}
+        </a>
+        <div class="cart-info">
+          <h2><a href="{% url 'product' line.product.slug %}">{{ line.product.name }}</a></h2>
+          <p>{{ line.product.price }} cada</p>
+          <label>
+            Quantidade
+            <input type="number" name="qty_{{ line.product.slug }}" min="0" max="{{ max_qty }}" value="{{ line.qty }}" inputmode="numeric">
+          </label>
+        </div>
+        <div class="cart-side">
+          <strong>{{ line.line_total }}</strong>
+          <button class="text-button" type="submit" formaction="{% url 'cart_remove' line.product.slug %}">Remover</button>
+        </div>
+      </article>
+    {% endfor %}
+    <div class="cart-actions">
+      <button class="button button-ghost" type="submit">Atualizar quantidades</button>
+    </div>
+  </form>
+
+  <aside class="summary">
+    <p>Total</p>
+    <p class="price">{{ total }}</p>
+    <form method="post" action="{% url 'checkout' %}">
+      {% csrf_token %}
+      <button class="button" type="submit">Fechar pedido de demonstração</button>
+    </form>
+    <p class="fine">Zero é removido ao atualizar. O pedido seguinte só existe na página de confirmação.</p>
+  </aside>
+</div>
+{% else %}
+  <p class="empty">O carrinho está vazio. <a href="{% url 'catalog' %}">Escolher uma raquete</a>.</p>
+{% endif %}
+{% endblock %}

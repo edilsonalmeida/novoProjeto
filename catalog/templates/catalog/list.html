@@ -1,0 +1,38 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Raquetes — Ponto Laranja{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Catálogo</p>
+  <h1>Raquetes</h1>
+  <p class="lede">Oito montagens prontas. Filtre pelo estilo ou procure por nome, nível e jeito de jogar.</p>
+</section>
+
+<form class="filters" method="get" action="{% url 'catalog' %}">
+  <label class="search">
+    <span class="visually-hidden">Buscar</span>
+    <input type="search" name="q" value="{{ query }}" placeholder="Buscar raquete, nível ou golpe">
+  </label>
+  <div class="style-row" role="group" aria-label="Estilo de jogo">
+    <a class="style-chip{% if not active_style %} is-active{% endif %}" href="{% url 'catalog' %}{% if query %}?q={{ query|urlencode }}{% endif %}">Todas</a>
+    {% for style in styles %}
+      <a class="style-chip{% if active_style == style.slug %} is-active{% endif %}" href="{% url 'catalog' %}?estilo={{ style.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}">{{ style.label }}</a>
+    {% endfor %}
+  </div>
+  {% if active_style %}
+    <input type="hidden" name="estilo" value="{{ active_style }}">
+  {% endif %}
+  <button class="button" type="submit">Buscar</button>
+</form>
+
+{% if products %}
+  <div class="grid">
+    {% for product in products %}
+      {% include "catalog/includes/card.html" %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">Nenhuma raquete com esses filtros. <a href="{% url 'catalog' %}">Limpar a busca</a>.</p>
+{% endif %}
+{% endblock %}

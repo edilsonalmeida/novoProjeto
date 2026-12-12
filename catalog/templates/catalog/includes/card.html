@@ -1,0 +1,14 @@
+<article class="card">
+  <a class="card-visual" href="{% url 'product' product.slug %}" style="--accent: {{ product.accent }}">
+    {% include "catalog/includes/racket.html" %}
+  </a>
+  <div class="card-body">
+    <p class="kicker">{{ product.style_label }} · {{ product.level }}</p>
+    <h3><a href="{% url 'product' product.slug %}">{{ product.name }}</a></h3>
+    <p>{{ product.tagline }}</p>
+    <div class="card-foot">
+      <strong>{{ product.price }}</strong>
+      <a class="text-link" href="{% url 'product' product.slug %}">Ver raquete</a>
+    </div>
+  </div>
+</article>
